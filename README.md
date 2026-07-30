@@ -29,6 +29,13 @@
   </p>
 </div>
 
+# What's this fork?
+This fork adds options for the short and long break duration just like the original has for focus duration. For short breaks you can choose between 5, 10, and 15 minutes; and for long breaks between 10, 15, and 30 minutes. I also added a 50 minutes option for focus sessions.
+I basically tailored the app to my needs, if you find a bug related to this don't hesitate on opening an issue.
+<br />
+Also, if you just finished a work session and realized that you want to change the rest time it won't reset the whole timer, so it won't punish you if you forgot to set it beforehand.
+<br />
+<br />
 
 
 <!-- TABLE OF CONTENTS -->
