@@ -23,8 +23,6 @@ interface TimerStore {
     syncTimer: () => void;
 }
 
-const SHORT_BREAK = 10 * 60;    // 5 minutes
-const LONG_BREAK = 15 * 60;    // 15 minutes
 const SESSIONS_UNTIL_LONG_BREAK = 4;
 
 // Settings store'dan odak suresini al
@@ -81,11 +79,12 @@ export const useTimerStore = create<TimerStore>()(
                 const { phase } = get();
                 const workDuration = getWorkDuration();
                 const shortBreakDuration = getShortBreakDuration();
+                const longBreakDuration = getLongBreakDuration();
                 const duration = phase === 'work'
                     ? workDuration
                     : phase === 'shortBreak'
                         ? shortBreakDuration
-                        : LONG_BREAK;
+                        : longBreakDuration;
 
                 set({
                     timeLeft: duration,
@@ -120,7 +119,7 @@ export const useTimerStore = create<TimerStore>()(
                             ? 'longBreak'
                             : 'shortBreak';
 
-                    const nextDuration = nextPhase === 'longBreak' ? 77 : getShortBreakDuration();
+                    const nextDuration = nextPhase === 'longBreak' ? getLongBreakDuration() : getShortBreakDuration();
 
                     set({
                         status: 'completed',
@@ -146,11 +145,12 @@ export const useTimerStore = create<TimerStore>()(
             setPhase: (phase: TimerPhase) => {
                 const workDuration = getWorkDuration();
                 const shortBreakDuration = getShortBreakDuration();
+                const longBreakDuration = getLongBreakDuration();
                 const duration = phase === 'work'
                     ? workDuration
                     : phase === 'shortBreak'
                         ? shortBreakDuration
-                        : LONG_BREAK;
+                        : longBreakDuration;
 
                 set({
                     phase,
