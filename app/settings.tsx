@@ -318,7 +318,6 @@ export default function SettingsScreen() {
             );
         } else {
             setShortBreakDuration(value);
-            setPhase('shortBreak');
         }
     };
 
@@ -342,7 +341,6 @@ export default function SettingsScreen() {
             );
         } else {
             setLongBreakDuration(value);
-            setPhase('LongBreak');
         }
     };
 
