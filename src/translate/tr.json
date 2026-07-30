@@ -71,6 +71,7 @@
         "lang_en": "English",
         "focus_duration": "Odaklanma Süresi",
         "short_break_duration": "Short Break Duration",
+        "long_break_duration": "Long Break Duration",
         "duration_10s": "10 sn (Test)",
         "duration_25": "25 dk (Pomodoro)",
         "duration_45": "45 dk (Uzun)",
