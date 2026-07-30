@@ -4,7 +4,9 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import i18n from '../translate/i18n';
 
 export type Language = 'tr' | 'en';
-export type FocusDuration = 0.16666666666666666 | 25 | 45 | 60;
+export type FocusDuration = 0.16666666666666666 | 25 | 45 | 50 | 60;
+export type ShortBreakDuration =  5 | 10 | 15;
+export type LongBreakDuration  = 10 | 15 | 30;
 
 interface SettingsStore {
     // Dil
@@ -23,6 +25,9 @@ interface SettingsStore {
     focusDuration: FocusDuration;
     setFocusDuration: (duration: FocusDuration) => void;
 
+    shortBreakDuration: ShortBreakDuration;
+    setShortBreakDuration: (duration: ShortBreakDuration) => void;
+
     // Uygulama surumu
     appVersion: string;
 }
@@ -35,6 +40,8 @@ export const useSettingsStore = create<SettingsStore>()(
             keepScreenOn: true,
             notificationsEnabled: false,
             focusDuration: 25,
+            shortBreakDuration: 5,
+            longBreakDuration: 15,
             appVersion: '1.0.0',
 
             // Actions
@@ -44,7 +51,8 @@ export const useSettingsStore = create<SettingsStore>()(
             },
             setKeepScreenOn: (value: boolean) => set({ keepScreenOn: value }),
             setNotificationsEnabled: (value: boolean) => set({ notificationsEnabled: value }),
-            setFocusDuration: (duration: FocusDuration) => set({ focusDuration: duration }),
+            setFocusDuration: (duration: FocusDuration) => set({ focusDuration: duration  }),
+            setShortBreakDuration: (duration: ShortBreakDuration) => set({ shortBreakDuration: duration }),
         }),
         {
             name: 'settings-storage',

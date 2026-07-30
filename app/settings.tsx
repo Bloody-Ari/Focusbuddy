@@ -5,7 +5,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { Text } from '../src/components/ui/Text';
 import { Card } from '../src/components/ui/Card';
-import { useSettingsStore, type FocusDuration } from '../src/stores/useSettingsStore';
+import { useSettingsStore, type FocusDuration, ShortBreakDuration } from '../src/stores/useSettingsStore';
 import { useTimerStore } from '../src/stores/useTimerStore';
 import { useTheme } from '../src/constants/theme';
 import { cancelAllAppNotifications, ensureNotificationPermissions } from '../src/services/localNotifications';
@@ -26,7 +26,14 @@ const FOCUS_OPTIONS: { value: FocusDuration; labelKey: string }[] = [
     { value: 0.16666666666666666, labelKey: 'settings.duration_10s' },
     { value: 25, labelKey: 'settings.duration_25' },
     { value: 45, labelKey: 'settings.duration_45' },
+    { value: 50, labelKey: 'settings.duration_50' },
     { value: 60, labelKey: 'settings.duration_60' },
+];
+
+const SHORT_BREAK_OPTIONS: { value: ShortBreakDuration; labelKey: string }[] = [
+    { value: 5, labelKey:  'settings.short_break_duration_5' },
+    { value: 10, labelKey: 'settings.short_break_duration_10' },
+    { value: 15, labelKey: 'settings.short_break_duration_15' },
 ];
 
 export default function SettingsScreen() {
@@ -42,9 +49,13 @@ export default function SettingsScreen() {
         setKeepScreenOn,
         focusDuration,
         setFocusDuration,
+        shortBreakDuration,
+        setShortBreakDuration,
+        longBreakDuration,
+        setLongBreakDuration,
         appVersion,
     } = useSettingsStore();
-    const { status, setPhase } = useTimerStore();
+    const { status, phase, setPhase } = useTimerStore();
 
     const styles = useMemo(() => StyleSheet.create({
         container: {
@@ -281,6 +292,32 @@ export default function SettingsScreen() {
         }
     };
 
+    const handleSetShortBreakDuration = (value: ShortBreakDuration) =>{
+        if (value === shortBreakDuration) return;
+
+        if (phase !== 'shortBreak') {
+            Alert.alert(
+                t('settings.timer_not_finished_title'),
+                t('settings.timer_not_finished_desc'),
+                [
+                    { text: t('common.cancel'), style: 'cancel' },
+                    {
+                        text: t('settings.yes_set'),
+                        onPress: () => {
+                            setShortBreakDuration(value);
+                            setPhase('shortBreak');
+                            //setPhase('work');
+                        },
+                    },
+                ]
+            );
+        } else {
+            setShortBreakDuration(value);
+            setPhase('shortBreak');
+            //setPhase('work');
+        }
+    };
+
     return (
         <SafeAreaView style={styles.container}>
             {/* Header */}
@@ -379,6 +416,42 @@ export default function SettingsScreen() {
                                             size="sm"
                                             weight={focusDuration === opt.value ? 'semibold' : 'medium'}
                                             color={focusDuration === opt.value ? theme.colors.primary.cat : theme.colors.text.secondary}
+                                            align="center"
+                                        >
+                                            {t(opt.labelKey)}
+                                        </Text>
+                                    </Pressable>
+                                ))}
+                                </View>
+                        </View>
+
+                        <View style={styles.divider} />
+
+                        <View>
+                            <View style={styles.settingRow}>
+                                <View style={styles.settingLeft}>
+                                    <View style={styles.iconWrapper}>
+                                        <Clock size={20} color={theme.colors.primary.cat} />
+                                    </View>
+                                    <Text weight="semibold">{t('settings.short_break_duration')}</Text>
+                                </View>
+                            </View>
+                            <View style={styles.pillsRow}>
+                                {SHORT_BREAK_OPTIONS.map((opt) => (
+                                    <Pressable
+                                        key={opt.value}
+                                        onPress={() => handleSetShortBreakDuration(opt.value)}
+                                        hitSlop={6}
+                                        style={({ pressed }) => ([
+                                            styles.pill,
+                                            shortBreakDuration === opt.value && styles.pillSelected,
+                                            pressed && { opacity: 0.85 },
+                                        ])}
+                                    >
+                                        <Text
+                                            size="sm"
+                                            weight={shortBreakDuration === opt.value ? 'semibold' : 'medium'}
+                                            color={shortBreakDuration === opt.value ? theme.colors.primary.cat : theme.colors.text.secondary}
                                             align="center"
                                         >
                                             {t(opt.labelKey)}

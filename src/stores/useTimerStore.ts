@@ -23,13 +23,23 @@ interface TimerStore {
     syncTimer: () => void;
 }
 
-const SHORT_BREAK = 5 * 60;    // 5 minutes
+const SHORT_BREAK = 10 * 60;    // 5 minutes
 const LONG_BREAK = 15 * 60;    // 15 minutes
 const SESSIONS_UNTIL_LONG_BREAK = 4;
 
 // Settings store'dan odak suresini al
 const getWorkDuration = () => {
     const focusDuration = useSettingsStore.getState().focusDuration;
+    return Math.round(focusDuration * 60);
+};
+
+const getShortBreakDuration = () => {
+    const focusDuration = useSettingsStore.getState().shortBreakDuration;
+    return Math.round(focusDuration * 60);
+};
+
+const getLongBreakDuration = () => {
+    const focusDuration = useSettingsStore.getState().longBreakDuration;
     return Math.round(focusDuration * 60);
 };
 
@@ -70,10 +80,11 @@ export const useTimerStore = create<TimerStore>()(
             reset: () => {
                 const { phase } = get();
                 const workDuration = getWorkDuration();
+                const shortBreakDuration = getShortBreakDuration();
                 const duration = phase === 'work'
                     ? workDuration
                     : phase === 'shortBreak'
-                        ? SHORT_BREAK
+                        ? shortBreakDuration
                         : LONG_BREAK;
 
                 set({
@@ -109,7 +120,7 @@ export const useTimerStore = create<TimerStore>()(
                             ? 'longBreak'
                             : 'shortBreak';
 
-                    const nextDuration = nextPhase === 'longBreak' ? LONG_BREAK : SHORT_BREAK;
+                    const nextDuration = nextPhase === 'longBreak' ? 77 : getShortBreakDuration();
 
                     set({
                         status: 'completed',
@@ -134,10 +145,11 @@ export const useTimerStore = create<TimerStore>()(
 
             setPhase: (phase: TimerPhase) => {
                 const workDuration = getWorkDuration();
+                const shortBreakDuration = getShortBreakDuration();
                 const duration = phase === 'work'
                     ? workDuration
                     : phase === 'shortBreak'
-                        ? SHORT_BREAK
+                        ? shortBreakDuration
                         : LONG_BREAK;
 
                 set({
