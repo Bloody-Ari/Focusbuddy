@@ -28,6 +28,9 @@ interface SettingsStore {
     shortBreakDuration: ShortBreakDuration;
     setShortBreakDuration: (duration: ShortBreakDuration) => void;
 
+    longBreakDuration: LongBreakDuration;
+    setLongBreakDuration: (duration: LongBreakDuration) => void;
+
     // Uygulama surumu
     appVersion: string;
 }
@@ -53,6 +56,7 @@ export const useSettingsStore = create<SettingsStore>()(
             setNotificationsEnabled: (value: boolean) => set({ notificationsEnabled: value }),
             setFocusDuration: (duration: FocusDuration) => set({ focusDuration: duration  }),
             setShortBreakDuration: (duration: ShortBreakDuration) => set({ shortBreakDuration: duration }),
+            setLongBreakDuration: (duration: LongBreakDuration) => set({ LongBreakDuration: duration }),
         }),
         {
             name: 'settings-storage',
