@@ -44,7 +44,7 @@ export const useSettingsStore = create<SettingsStore>()(
             notificationsEnabled: false,
             focusDuration: 25,
             shortBreakDuration: 5,
-            longBreakDuration: 15,
+            longBreakDuration: 30,
             appVersion: '1.0.0',
 
             // Actions
@@ -56,7 +56,7 @@ export const useSettingsStore = create<SettingsStore>()(
             setNotificationsEnabled: (value: boolean) => set({ notificationsEnabled: value }),
             setFocusDuration: (duration: FocusDuration) => set({ focusDuration: duration  }),
             setShortBreakDuration: (duration: ShortBreakDuration) => set({ shortBreakDuration: duration }),
-            setLongBreakDuration: (duration: LongBreakDuration) => set({ LongBreakDuration: duration }),
+            setLongBreakDuration: (duration: LongBreakDuration) => set({ longBreakDuration: duration }),
         }),
         {
             name: 'settings-storage',
