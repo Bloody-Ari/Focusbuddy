@@ -36,6 +36,12 @@ const SHORT_BREAK_OPTIONS: { value: ShortBreakDuration; labelKey: string }[] = [
     { value: 15, labelKey: 'settings.short_break_duration_15' },
 ];
 
+const LONG_BREAK_OPTIONS: { value: ShortBreakDuration; labelKey: string }[] = [
+    { value: 10, labelKey: 'settings.long_break_duration_10' },
+    { value: 15, labelKey: 'settings.long_break_duration_15' },
+    { value: 30, labelKey: 'settings.long_break_duration_30' },
+];
+
 export default function SettingsScreen() {
     const theme = useTheme();
     const router = useRouter();
@@ -306,7 +312,6 @@ export default function SettingsScreen() {
                         onPress: () => {
                             setShortBreakDuration(value);
                             setPhase('shortBreak');
-                            //setPhase('work');
                         },
                     },
                 ]
@@ -314,7 +319,30 @@ export default function SettingsScreen() {
         } else {
             setShortBreakDuration(value);
             setPhase('shortBreak');
-            //setPhase('work');
+        }
+    };
+
+    const handleSetLongBreakDuration = (value: LongBreakDuration) =>{
+        if (value === longBreakDuration) return;
+
+        if (phase !== 'longBreak') {
+            Alert.alert(
+                t('settings.timer_not_finished_title'),
+                t('settings.timer_not_finished_desc'),
+                [
+                    { text: t('common.cancel'), style: 'cancel' },
+                    {
+                        text: t('settings.yes_set'),
+                        onPress: () => {
+                            setLongBreakDuration(value);
+                            setPhase('longBreak');
+                        },
+                    },
+                ]
+            );
+        } else {
+            setLongBreakDuration(value);
+            setPhase('LongBreak');
         }
     };
 
@@ -452,6 +480,40 @@ export default function SettingsScreen() {
                                             size="sm"
                                             weight={shortBreakDuration === opt.value ? 'semibold' : 'medium'}
                                             color={shortBreakDuration === opt.value ? theme.colors.primary.cat : theme.colors.text.secondary}
+                                            align="center"
+                                        >
+                                            {t(opt.labelKey)}
+                                        </Text>
+                                    </Pressable>
+                                ))}
+                            </View>
+                        </View>
+
+                        <View>
+                            <View style={styles.settingRow}>
+                                <View style={styles.settingLeft}>
+                                    <View style={styles.iconWrapper}>
+                                        <Clock size={20} color={theme.colors.primary.cat} />
+                                    </View>
+                                    <Text weight="semibold">{t('settings.long_break_duration')}</Text>
+                                </View>
+                            </View>
+                            <View style={styles.pillsRow}>
+                                {LONG_BREAK_OPTIONS.map((opt) => (
+                                    <Pressable
+                                        key={opt.value}
+                                        onPress={() => handleSetLongBreakDuration(opt.value)}
+                                        hitSlop={6}
+                                        style={({ pressed }) => ([
+                                            styles.pill,
+                                            longBreakDuration === opt.value && styles.pillSelected,
+                                            pressed && { opacity: 0.85 },
+                                        ])}
+                                    >
+                                        <Text
+                                            size="sm"
+                                            weight={longBreakDuration === opt.value ? 'semibold' : 'medium'}
+                                            color={longBreakDuration === opt.value ? theme.colors.primary.cat : theme.colors.text.secondary}
                                             align="center"
                                         >
                                             {t(opt.labelKey)}
