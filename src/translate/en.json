@@ -71,6 +71,7 @@
         "lang_en": "English",
         "focus_duration": "Focus Duration",
         "short_break_duration": "Short Break Duration",
+        "long_break_duration": "Long Break Duration",
         "duration_10s": "10 sec (Test)",
         "duration_25": "25 min (Pomodoro)",
         "duration_45": "45 min (Long)",
